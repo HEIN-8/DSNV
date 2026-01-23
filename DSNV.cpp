@@ -36,7 +36,7 @@ struct NgaySinh
     int Ngay;
     int Thang;
     int Nam;
-    bool NgayHopLe() const
+    bool NgayHopLe() const // kiểm tra ngày tháng năm hợp lệ
     {
         if (Thang < 1 || Thang > 12)
             return false;
@@ -55,7 +55,7 @@ struct NgaySinh
         }
         return true;
     }
-    string ngaySinh() const
+    string ngaySinh() const // định dạng kiểu ngày/tháng/năm
     {
         return to_string(Ngay) + "/" + to_string(Thang) + "/" + to_string(Nam);
     }
@@ -75,13 +75,13 @@ struct NhanVien
     string HoTen;
     NgaySinh ngaysinh;
     string Email;
-    bool KiemTraEmail(const string &email)
+    bool KiemTraEmail(const string &email) // kiểm tra định dạng email bằng regex
     {
         const regex pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
         return regex_match(email, pattern);
     }
     string sdt;
-    bool KiemTraSDT(const string &sdt)
+    bool KiemTraSDT(const string &sdt) // tương tự bên trên
     {
         const regex pattern("^(\\+84|0)(3[2-9]|5[2|6|8]|7[0|6-9]|8[1-9]|9[0-4|6-9])[0-9]{7}$");
         return regex_match(sdt, pattern);
@@ -90,7 +90,7 @@ struct NhanVien
     double LuongNgay;
     double ThucLinh;
 };
-string toLower(string s)
+string toLower(string s) // chuyển chuỗi về chữ thường
 {
     for (char &c : s)
     {
@@ -98,12 +98,30 @@ string toLower(string s)
     }
     return s;
 }
+void trimSpaces(string &s) //hàm xử lí khoảng trống dấu cách ở đàu, cuối và giữa chuỗi, trừ xuống dòng, khi nhập dữ liệu
+{
+    size_t start = s.find_first_not_of(" \t");
+    size_t end = s.find_last_not_of(" \t");
+    if (start == string::npos || end == string::npos)
+    {
+        s = "";
+    }
+    else
+    {
+        s = s.substr(start, end - start + 1);
+    }
+    size_t pos;
+    while ((pos = s.find("  ")) != string::npos)
+    {
+        s.replace(pos, 2, " ");
+    }
+}
 void NhapDSNV(NhanVien *ds, int &n)
 {
     cin.ignore();
     for (int i = 0; i < n; i++)
     {
-        cout << "Nhap thong tin nhan vien thu " << i + 1 << endl;
+        cout << "--Nhap thong tin nhan vien thu " << i + 1;
         cout << "Ma nhan vien: ";
         getline(cin, ds[i].maNV);
         while (!ds[i].KTtrungma(ds, n, ds[i].maNV))
@@ -113,6 +131,8 @@ void NhapDSNV(NhanVien *ds, int &n)
         }
         cout << "Ho ten: ";
         getline(cin, ds[i].HoTen);
+        ds[i].HoTen = toLower(ds[i].HoTen);
+        trimSpaces(ds[i].HoTen);
         cout << "Ngay sinh (dd/mm/yyyy): ";
         while (true)
         {
@@ -186,7 +206,7 @@ void GhiFile(NhanVien *ds, int n)
 int main()
 {
     int n;
-    cout << "Nhap so luong nhan vien: ";
+    cout << "--Nhap so luong nhan vien: " << "--\n";
     while (!(cin >> n) || n <= 0)
     {
         cout << "Gia tri khong hop le. Vui long nhap lai so luong nhan vien: ";
