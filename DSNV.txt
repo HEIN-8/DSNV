@@ -1,0 +1,25 @@
+DANH SACH NHAN VIEN
+
+-- Nhan vien thu 1 --
+--------------------------
+Ma nhan vien: 121
+Ho ten: nsua shdus suhdu
+Ngay sinh: 12/12/2000
+Email: dfdz@sfji.sdji
+So dien thoai: 0901323423
+So ngay cong: 23
+Luong ngay (VND): 234.234 VND
+Thuc linh: 5.387.382 VND
+--------------------------
+
+-- Nhan vien thu 2 --
+--------------------------
+Ma nhan vien: 122
+Ho ten: dfhdu
+Ngay sinh: 12/12/2000
+Email: dnufuh@hid.dfji
+So dien thoai: 0903743423
+So ngay cong: 25
+Luong ngay (VND): 321.422 VND
+Thuc linh: 8.035.550 VND
+--------------------------
